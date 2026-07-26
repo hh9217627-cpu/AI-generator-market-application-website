@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI on Click - Instant AI Website & App Generator</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    <style>
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-8px); } 100% { transform: translateY(0px); } }
+        .floating { animation: float 3s ease-in-out infinite; }
+        .vibrant-bg { background: linear-gradient(135deg, #ec4899 0%, #f59e0b 100%); }
+        .vibrant-card { background: linear-gradient(180deg, rgba(30, 27, 75, 0.95) 0%, rgba(15, 23, 42, 0.98) 100%); }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-pink-500 selection:text-white">
+
+    <!-- Top Rolling Marquee Banner -->
+    <div class="vibrant-bg text-slate-950 font-bold text-xs py-2 px-4 overflow-hidden whitespace-nowrap shadow-md">
+        <div class="inline-block animate-[marquee_30s_linear_infinite]">
+            🔥 AI on Click Platform | Unlimited Instant AI App & Website Generator | Real-time Firebase Cloud Engine 🚀
+        </div>
+    </div>
+
+    <!-- Header / Navbar with Secret Admin Trigger on Logo -->
+    <nav class="bg-slate-900/90 backdrop-blur-md border-b border-pink-500/30 sticky top-0 z-50 px-6 py-4 flex justify-between items-center shadow-lg shadow-pink-500/10">
+        <div class="flex items-center space-x-3 cursor-pointer group" onclick="triggerSecretAdmin(event)">
+            <div class="w-10 h-10 rounded-xl vibrant-bg flex items-center justify-center shadow-lg shadow-pink-500/40 group-hover:scale-105 transition">
+                <i class="fa-solid fa-wand-magic-sparkles text-slate-950 text-lg"></i>
+            </div>
+            <div>
+                <span class="text-lg font-black tracking-wider bg-gradient-to-r from-pink-400 via-amber-300 to-yellow-400 bg-clip-text text-transparent">AI on Click</span>
+                <span class="block text-[10px] text-pink-400 font-mono tracking-widest">UNLIMITED CLOUD PRO</span>
+            </div>
+        </div>
+
+        <div class="flex items-center space-x-3">
+            <button onclick="toggleLanguage()" class="text-xs bg-pink-500/20 hover:bg-pink-500/30 border border-pink-500/40 px-3 py-2 rounded-xl font-bold text-pink-300 transition">
+                <i class="fa-solid fa-globe mr-1"></i> <span id="langBtnText">বাংলা</span>
+            </button>
+            <div id="userProfileBadge" class="hidden text-xs bg-yellow-500/20 border border-yellow-500/30 px-3 py-2 rounded-xl text-yellow-300 font-bold">
+                <i class="fa-solid fa-user-check mr-1"></i> <span id="navUserName">User</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow container mx-auto px-4 py-8 max-w-4xl">
+
+        <!-- Dynamic Shared App View (Zero 404 Error Guarantee via URL Parameters) -->
+        <section id="sharedAppView" class="hidden vibrant-card border border-emerald-500/40 p-8 rounded-3xl shadow-2xl space-y-6">
+            <div class="text-center space-y-2">
+                <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold px-3 py-1 rounded-full"><i class="fa-solid fa-circle-check mr-1"></i> Live Verified AI Application</span>
+                <h1 id="sharedAppName" class="text-2xl md:text-3xl font-black text-white"></h1>
+                <p class="text-xs text-slate-400 font-mono">Hosted Securely on Real-time Cloud Database</p>
+            </div>
+            <div class="bg-slate-950 p-6 rounded-2xl border border-pink-500/30 space-y-4">
+                <h3 class="text-sm font-bold text-yellow-400"><i class="fa-solid fa-code mr-2"></i> Client Project Concept & Workflow:</h3>
+                <p id="sharedAppPrompt" class="text-xs text-slate-300 bg-slate-900 p-4 rounded-xl border border-slate-800 leading-relaxed"></p>
+                <div class="p-4 bg-pink-500/10 border border-pink-500/30 rounded-xl text-center">
+                    <p class="text-xs font-bold text-pink-300">🚀 Full Functioning Application Flow Running Live</p>
+                </div>
+            </div>
+            <div class="text-center">
+                <a href="?" class="inline-block vibrant-bg text-slate-950 font-black px-6 py-3 rounded-xl text-sm shadow-lg">Create Your Own App</a>
+            </div>
+        </section>
+
+        <!-- Login / Registration Portal -->
+        <section id="authCard" class="max-w-md mx-auto vibrant-card border border-pink-500/30 p-8 rounded-3xl shadow-2xl shadow-pink-950/50 mt-10">
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 bg-pink-500/20 border border-pink-500/40 rounded-2xl mx-auto flex items-center justify-center text-pink-400 mb-3 text-xl shadow-inner">
+                    <i class="fa-solid fa-fingerprint"></i>
+                </div>
+                <h2 id="authTitle" class="text-2xl font-black bg-gradient-to-r from-pink-400 to-yellow-300 bg-clip-text text-transparent">Client Portal Login</h2>
+                <p id="authSub" class="text-xs text-slate-300 mt-1">Enter your details to generate websites instantly</p>
+            </div>
+            <form onsubmit="handleUserAuth(event)" class="space-y-4">
+                <div>
+                    <label id="labelName" class="block text-xs font-bold text-pink-300 mb-1">Full Name</label>
+                    <input type="text" id="regName" required placeholder="e.g. Joyanto" class="w-full bg-slate-950 border border-pink-500/30 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-yellow-400 text-white transition">
+                </div>
+                <div>
+                    <label id="labelPhone" class="block text-xs font-bold text-pink-300 mb-1">Mobile Number (Unique ID)</label>
+                    <input type="tel" id="regPhone" required placeholder="e.g. 9876543210" class="w-full bg-slate-950 border border-pink-500/30 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-yellow-400 text-white transition">
+                </div>
+                <button type="submit" id="loginBtn" class="w-full vibrant-bg text-slate-950 font-black py-3.5 rounded-xl shadow-lg shadow-pink-600/30 hover:opacity-95 transition text-sm">
+                    Access Dashboard <i class="fa-solid fa-arrow-right ml-2"></i>
+                </button>
+            </form>
+        </section>
+
+        <!-- Main User Dashboard & AI Generator -->
+        <section id="dashboardCard" class="hidden space-y-6">
+            
+            <!-- Hero Banner -->
+            <div class="vibrant-bg p-8 rounded-3xl shadow-2xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between text-slate-950">
+                <div class="z-10 max-w-lg">
+                    <span class="bg-slate-950/20 text-slate-950 text-[11px] font-black px-3 py-1 rounded-full uppercase tracking-wider border border-slate-950/10">AI Engine</span>
+                    <h1 class="text-3xl font-black mt-3 leading-tight">Instant App & Website Generator</h1>
+                    <p class="text-slate-900 text-xs md:text-sm font-semibold mt-2">Build Uber, Zomato, E-commerce, Spa or Custom Business portals instantly with your own branding.</p>
+                </div>
+                <div class="mt-6 md:mt-0 z-10 floating">
+                    <div class="w-20 h-20 bg-slate-950/10 backdrop-blur-md rounded-2xl border border-slate-950/20 flex items-center justify-center shadow-xl">
+                        <i class="fa-solid fa-robot text-slate-950 text-4xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prompt Engine Box -->
+            <div class="vibrant-card border border-pink-500/30 p-6 rounded-3xl shadow-xl space-y-4">
+                <div class="flex justify-between items-center">
+                    <h3 class="font-bold text-pink-300 text-sm"><i class="fa-solid fa-terminal mr-2"></i> Describe Your App / Business Concept</h3>
+                    <span class="text-[10px] bg-slate-900 text-yellow-300 px-2.5 py-1 rounded-lg border border-yellow-500/30">Cloud Ready</span>
+                </div>
+                <textarea id="promptInput" rows="4" class="w-full bg-slate-950 border border-pink-500/30 rounded-2xl p-4 text-sm focus:outline-none focus:border-yellow-400 text-white transition placeholder:text-slate-500" placeholder="e.g., ওলা বা জোমাটোর মতো অ্যাপ চাই..."></textarea>
+                
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                    <button onclick="generateProject()" class="vibrant-bg text-slate-950 font-black px-6 py-3 rounded-xl shadow-lg hover:opacity-95 transition text-sm">
+                        <i class="fa-solid fa-wand-magic-sparkles mr-2"></i> Build App Now (1-Click)
+                    </button>
+                    <button onclick="openPaymentModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-5 py-3 rounded-xl shadow-lg transition text-sm">
+                        <i class="fa-solid fa-indian-rupee-sign mr-1"></i> Recharge & Plans
+                    </button>
+                </div>
+            </div>
+
+            <!-- Result Preview & Shareable Link Box -->
+            <div id="previewCard" class="hidden vibrant-card border border-pink-500/30 p-6 rounded-3xl shadow-xl space-y-4">
+                <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                    <h4 class="font-bold text-yellow-400 text-sm"><i class="fa-solid fa-circle-check mr-2"></i> System Compiled Successfully</h4>
+                    <span id="linkStatusBadge" class="text-xs bg-red-500/20 text-red-300 border border-red-500/30 px-3 py-1 rounded-lg font-bold">Locked (Complete Payment)</span>
+                </div>
+                <div id="previewOutput" class="bg-slate-950 p-4 rounded-2xl border border-pink-500/20 text-xs text-slate-300 min-h-[90px] flex items-center justify-center font-mono">
+                    Initializing real-time framework...
+                </div>
+                <button onclick="tryCopyRestrictedLink()" class="w-full bg-pink-600 hover:bg-pink-500 text-white font-black py-3 rounded-xl text-sm transition shadow-lg shadow-pink-600/30">
+                    <i class="fa-solid fa-copy mr-2"></i> Copy & Share Live Link
+                </button>
+            </div>
+        </section>
+
+        <!-- Master Admin Modal -->
+        <div id="adminModal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+            <div class="vibrant-card border border-pink-500/40 w-full max-w-2xl rounded-3xl p-6 shadow-2xl space-y-4">
+                <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                    <h3 class="font-black text-pink-400 text-sm"><i class="fa-solid fa-shield-halved mr-2"></i> Master Admin Control & Approval Panel</h3>
+                    <button onclick="closeAdminModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+                </div>
+                
+                <div id="adminLoginBox">
+                    <label class="block text-xs font-bold text-pink-300 mb-1">Enter Master Password</label>
+                    <input type="password" id="masterPass" placeholder="Enter security key..." class="w-full bg-slate-950 border border-pink-500/30 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-yellow-400 text-white mb-3">
+                    <button onclick="verifyMasterAdmin()" class="w-full vibrant-bg text-slate-950 font-black py-3 rounded-xl text-sm shadow">Authenticate Admin</button>
+                </div>
+
+                <div id="adminControlBox" class="hidden space-y-4 max-h-[75vh] overflow-y-auto pr-1">
+                    <div class="bg-slate-950 p-3 rounded-2xl border border-pink-500/30 flex justify-between items-center">
+                        <span class="text-xs font-bold text-emerald-400"><i class="fa-solid fa-circle-check mr-1"></i> Admin Authorized Successfully</span>
+                        <span class="text-[10px] text-yellow-300 font-mono">Manage Unlimited Prompts & Payments</span>
+                    </div>
+                    <div class="space-y-3" id="adminUsersContainer"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment & Plans Modal -->
+        <div id="paymentModal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+            <div class="vibrant-card border border-pink-500/40 w-full max-w-lg rounded-3xl p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+                <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                    <h3 class="font-black text-pink-400 text-sm"><i class="fa-solid fa-indian-rupee-sign mr-1"></i> Recharge Plans & UPI Verification</h3>
+                    <button onclick="closePaymentModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+                </div>
+
+                <!-- Plans List for Customers -->
+                <div class="space-y-2">
+                    <p class="text-xs font-bold text-yellow-400">Available Subscription Plans & Benefits:</p>
+                    <div class="grid grid-cols-1 gap-2 text-xs">
+                        <div class="bg-slate-950 p-3 rounded-xl border border-pink-500/30 flex justify-between items-center">
+                            <div>
+                                <p class="font-bold text-white">⚡ Trial Plan (2 Days)</p>
+                                <p class="text-[10px] text-slate-400">Instant activation, full features access</p>
+                            </div>
+                            <span class="bg-pink-500/20 text-pink-300 px-3 py-1 rounded-lg font-black border border-pink-500/30">₹10</span>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-yellow-500/30 flex justify-between items-center">
+                            <div>
+                                <p class="font-bold text-yellow-300">🔥 Monthly Pro Plan (30 Days)</p>
+                                <p class="text-[10px] text-slate-400">Unlimited server requests, priority support</p>
+                            </div>
+                            <span class="bg-yellow-500/20 text-yellow-300 px-3 py-1 rounded-lg font-black border border-yellow-500/30">₹99</span>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-emerald-500/30 flex justify-between items-center">
+                            <div>
+                                <p class="font-bold text-emerald-300">💎 Half-Yearly Plan (6 Months)</p>
+                                <p class="text-[10px] text-slate-400">High performance dedicated cloud speed</p>
+                            </div>
+                            <span class="bg-emerald-500/20 text-emerald-300 px-3 py-1 rounded-lg font-black border border-emerald-500/30">₹500</span>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-indigo-500/30 flex justify-between items-center">
+                            <div>
+                                <p class="font-bold text-indigo-300">👑 Yearly Master Plan (1 Year)</p>
+                                <p class="text-[10px] text-slate-400">Full white-label business rights & updates</p>
+                            </div>
+                            <span class="bg-indigo-500/20 text-indigo-300 px-3 py-1 rounded-lg font-black border border-indigo-500/30">₹1000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UPI Details & QR -->
+                <div class="text-center bg-slate-950 p-4 rounded-2xl border border-pink-500/20 space-y-2">
+                    <p class="text-xs text-slate-300">Scan QR Code or Pay via UPI to any amount of your selected plan:</p>
+                    <div class="bg-white p-2 rounded-xl inline-block shadow-md">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=upi://pay?pa=aionclick@upi&pn=AIonClick" alt="UPI QR" class="mx-auto rounded-lg">
+                    </div>
+                    <p class="text-xs font-mono text-yellow-300 font-bold">UPI ID: <b>aionclick@upi</b></p>
+                </div>
+
+                <!-- Upload Screenshot Proof -->
+                <div class="space-y-2 text-left">
+                    <label class="block text-xs font-bold text-pink-300">Upload Payment Screenshot Proof</label>
+                    <input type="file" id="payProofFile" accept="image/*" class="w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-pink-600 file:text-white hover:file:bg-pink-500">
+                </div>
+
+                <button onclick="submitPaymentProof()" class="w-full vibrant-bg text-slate-950 font-black py-3 rounded-xl text-sm shadow">Submit Payment Proof to Admin</button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 border-t border-pink-500/20 py-4 text-center text-xs text-slate-400">
+        &copy; 2026 AI on Click Platform. Real-time Firebase Cloud.
+    </footer>
+
+    <!-- Core Firebase & System Logic Script -->
+    <script>
+        const firebaseConfig = {
+          apiKey: "AIzaSyDb6B5ApA4W-wwk9tuoyl2rBkxpUideN2s",
+          authDomain: "business-mart-ce95b.firebaseapp.com",
+          databaseURL: "https://business-mart-ce95b-default-rtdb.firebaseio.com",
+          projectId: "business-mart-ce95b",
+          storageBucket: "business-mart-ce95b.firebasestorage.app",
+          messagingSenderId: "170861890839",
+          appId: "1:170861890839:web:a4b5f76880e451f4533b52",
+          measurementId: "G-MPWRDJSKY0"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const rtdb = firebase.database();
+
+        let activeClient = null;
+        let currentLang = 'en';
+
+        // Zero 404 Error URL Parameter Resolver for Google / Direct Browser Navigation
+        window.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const viewPhone = urlParams.get('view');
+            if(viewPhone) {
+                document.getElementById('authCard').classList.add('hidden');
+                document.getElementById('dashboardCard').classList.add('hidden');
+                document.getElementById('sharedAppView').classList.remove('hidden');
+                
+                rtdb.ref('clients/' + viewPhone).once('value', (snap) => {
+                    let data = snap.val();
+                    if(data && data.paid && data.status) {
+                        document.getElementById('sharedAppName').innerText = data.name + "'s Custom AI Application";
+                        document.getElementById('sharedAppPrompt').innerText = data.prompt || "No prompt specification provided.";
+                    } else {
+                        document.getElementById('sharedAppName').innerText = "Access Restricted / Inactive Server";
+                        document.getElementById('sharedAppPrompt').innerText = "This application is currently locked or subscription payment is pending verification by admin.";
+                    }
+                });
+            }
+        });
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'bn' : 'en';
+            document.getElementById('langBtnText').innerText = currentLang === 'en' ? 'বাংলা' : 'English';
+            if(currentLang === 'bn') {
+                document.getElementById('authTitle').innerText = 'ক্লেন্ট পোর্টাল লগইন';
+                document.getElementById('authSub').innerText = 'ওয়েবসাইট তৈরি করতে আপনার তথ্য দিন';
+                document.getElementById('labelName').innerText = 'আপনার পুরো নাম';
+                document.getElementById('labelPhone').innerText = 'মোবাইল নম্বর (ইউনিক আইডি)';
+                document.getElementById('loginBtn').innerHTML = 'ড্যাশবোর্ডে প্রবেশ করুন <i class="fa-solid fa-arrow-right ml-2"></i>';
+            } else {
+                document.getElementById('authTitle').innerText = 'Client Portal Login';
+                document.getElementById('authSub').innerText = 'Enter your details to generate websites instantly';
+                document.getElementById('labelName').innerText = 'Full Name';
+                document.getElementById('labelPhone').innerText = 'Mobile Number (Unique ID)';
+                document.getElementById('loginBtn').innerHTML = 'Access Dashboard <i class="fa-solid fa-arrow-right ml-2"></i>';
+            }
+        }
+
+        function triggerSecretAdmin(e) { openAdminModal(); }
+
+        function triggerWelcomeVoice() {
+            if ('speechSynthesis' in window) {
+                let msg = new SpeechSynthesisUtterance("Welcome to A.I. Generate Website Market");
+                window.speechSynthesis.speak(msg);
+            }
+        }
+
+        function handleUserAuth(e) {
+            e.preventDefault();
+            const name = document.getElementById('regName').value.trim();
+            const phone = document.getElementById('regPhone').value.trim();
+
+            if(!name || !phone) return;
+
+            rtdb.ref('clients/' + phone).once('value', (snap) => {
+                let existingData = snap.val();
+                if(!existingData) {
+                    activeClient = { name, phone, status: false, paid: false, projectCount: 0, prompt: "No prompt yet", proof: "", created: Date.now() };
+                    rtdb.ref('clients/' + phone).set(activeClient);
+                } else {
+                    activeClient = existingData;
+                }
+
+                document.getElementById('authCard').classList.add('hidden');
+                document.getElementById('dashboardCard').classList.remove('hidden');
+                document.getElementById('userProfileBadge').classList.remove('hidden');
+                document.getElementById('navUserName').innerText = name;
+                triggerWelcomeVoice();
+            });
+        }
+
+        function generateProject() {
+            const prompt = document.getElementById('promptInput').value.trim();
+            if(!prompt) {
+                alert('Please enter your app/website idea first!');
+                return;
+            }
+
+            if(!activeClient) return;
+
+            rtdb.ref('clients/' + activeClient.phone).once('value', (snap) => {
+                let data = snap.val() || activeClient;
+                let currentCount = data.projectCount || 0;
+
+                // Hidden rule: Allow up to 2 website builds per payment/recharge cycle, after which new payment is required
+                if(data.paid && currentCount >= 2) {
+                    alert('⚠️ Your current plan allocation is completed. Please make a new recharge to create additional websites.');
+                    data.paid = false;
+                    data.projectCount = 0;
+                    rtdb.ref('clients/' + activeClient.phone).update({ paid: false, projectCount: 0 });
+                    openPaymentModal();
+                    return;
+                }
+
+                let newCount = currentCount + 1;
+                rtdb.ref('clients/' + activeClient.phone).update({ 
+                    prompt: prompt, 
+                    projectCount: newCount 
+                });
+
+                const card = document.getElementById('previewCard');
+                const output = document.getElementById('previewOutput');
+                card.classList.remove('hidden');
+                output.innerHTML = `<p class="text-yellow-400 animate-pulse"><i class="fa-solid fa-gear fa-spin mr-2"></i> Synthesizing AI code for: "${prompt}"...</p>`;
+
+                setTimeout(() => {
+                    output.innerHTML = `
+                        <div class="space-y-1.5 text-left font-sans">
+                            <p class="text-emerald-400 font-bold"><i class="fa-solid fa-check mr-1"></i> App & Database Architecture Ready!</p>
+                            <p class="text-slate-300 text-xs"><b>Idea Saved:</b> ${prompt}</p>
+                            <p class="text-slate-400 text-[11px]">Your project layout is compiled. Complete your payment and get Admin approval to unlock your live shareable link.</p>
+                        </div>
+                    `;
+                }, 1800);
+            });
+        }
+
+        function tryCopyRestrictedLink() {
+            rtdb.ref('clients/' + activeClient.phone).once('value', (snap) => {
+                let data = snap.val();
+                if(data && data.paid && data.status) {
+                    let baseURL = window.location.href.split('?')[0];
+                    let shareLink = baseURL + "?view=" + activeClient.phone;
+                    navigator.clipboard.writeText(shareLink);
+                    alert('🎉 Success! Your Live Link Copied: \n' + shareLink);
+                } else {
+                    alert('🔒 Locked! Please complete your subscription payment and wait for Admin approval to unlock your link.');
+                    openPaymentModal();
+                }
+            });
+        }
+
+        function openAdminModal() { document.getElementById('adminModal').classList.remove('hidden'); }
+        function closeAdminModal() { document.getElementById('adminModal').classList.add('hidden'); }
+
+        function verifyMasterAdmin() {
+            const key = document.getElementById('masterPass').value;
+            if(key === "78764825500") {
+                document.getElementById('adminLoginBox').classList.add('hidden');
+                document.getElementById('adminControlBox').classList.remove('hidden');
+                syncAdminDashboard();
+            } else {
+                alert('Invalid Master Key Password!');
+            }
+        }
+
+        function syncAdminDashboard() {
+            const container = document.getElementById('adminUsersContainer');
+            rtdb.ref('clients').on('value', (snap) => {
+                container.innerHTML = '';
+                const data = snap.val();
+                if(!data) {
+                    container.innerHTML = '<p class="text-slate-500 text-xs text-center py-4">No active clients registered yet.</p>';
+                    return;
+                }
+                for(let ph in data) {
+                    let cl = data[ph];
+                    container.innerHTML += `
+                        <div class="bg-slate-900 p-4 rounded-2xl border border-pink-500/30 space-y-3 text-xs">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <p class="font-black text-white text-sm">${cl.name} <span class="text-yellow-400 font-mono">(${cl.phone})</span></p>
+                                    <p class="text-slate-300 mt-1"><b>Customer Idea/Prompt:</b> <span class="text-pink-300">${cl.prompt || 'None'}</span></p>
+                                    <p class="text-[11px] text-indigo-300 mt-1"><b>Websites Built:</b> ${cl.projectCount || 0} / 2</p>
+                                </div>
+                                <button onclick="deleteClientData('${ph}')" class="text-red-400 hover:text-red-300 p-1.5 bg-red-500/10 rounded-lg border border-red-500/20" title="Delete & Clear Server">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+
+                            <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800 flex items-center justify-between">
+                                <div>
+                                    <p class="text-[11px] text-slate-400">Payment Proof Image:</p>
+                                    ${cl.proof ? `<a href="${cl.proof}" target="_blank" class="text-yellow-400 font-bold underline text-xs">View Uploaded Screenshot</a>` : '<span class="text-slate-500 italic">No screenshot uploaded yet</span>'}
+                                </div>
+                                <span class="px-2.5 py-1 rounded-md font-bold text-[10px] ${cl.paid ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'}">
+                                    ${cl.paid ? 'Payment Verified' : 'Pending Payment'}
+                                </span>
+                            </div>
+
+                            <div class="flex gap-2 pt-1">
+                                <button onclick="approvePayment('${ph}')" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 rounded-xl transition">
+                                    <i class="fa-solid fa-check mr-1"></i> Approve & Enable Link
+                                </button>
+                                <button onclick="toggleClientServer('${ph}', ${!cl.status})" class="px-4 py-2 rounded-xl font-bold text-white ${cl.status ? 'bg-red-600 hover:bg-red-500':'bg-indigo-600 hover:bg-indigo-500'} transition">
+                                    ${cl.status ? 'Server OFF' : 'Server ON'}
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+        }
+
+        function approvePayment(phone) {
+            rtdb.ref('clients/' + phone).update({ paid: true, status: true, projectCount: 0 });
+            alert('Payment approved! Customer can now create/edit their website and copy their live link.');
+        }
+
+        function toggleClientServer(phone, newState) {
+            rtdb.ref('clients/' + phone).update({ status: newState });
+        }
+
+        function deleteClientData(phone) {
+            if(confirm('Are you sure you want to delete this user and clear server space?')) {
+                rtdb.ref('clients/' + phone).remove();
+            }
+        }
+
+        function openPaymentModal() { document.getElementById('paymentModal').classList.remove('hidden'); }
+        function closePaymentModal() { document.getElementById('paymentModal').classList.add('hidden'); }
+        
+        function submitPaymentProof() {
+            const fileInput = document.getElementById('payProofFile');
+            if(fileInput.files && fileInput.files[0]) {
+                let reader = new FileReader();
+                reader.onload = function(e) {
+                    let base64Image = e.target.result;
+                    if(activeClient) {
+                        rtdb.ref('clients/' + activeClient.phone).update({ proof: base64Image });
+                        alert('Payment proof screenshot uploaded successfully! Admin will verify and activate your link.');
+                        closePaymentModal();
+                    }
+                }
+                reader.readAsDataURL(fileInput.files[0]);
+            } else {
+                alert('Please select a payment screenshot image first!');
+            }
+        }
+    </script>
+</body>
+</html>
